@@ -18,3 +18,16 @@ phases:
     commands:
       - echo docker image push
       - docker push ${ECR_REPO}:latest
+      - echo Creating imagedefinitions.json...
+      - |
+        echo '[
+          {
+            "name": "nginx-test",
+            "imageUri": "'${ECR_REPO}':latest"
+          }
+        ]' > imagedefinitions.json
+      - echo imagedefinitions.json created.
+
+artifacts:
+  files:
+    - imagedefinitions.json
