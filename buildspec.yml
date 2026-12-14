@@ -19,13 +19,3 @@ phases:
     commands:
       - echo docker image push
       - docker push ${ECR_REPO}:latest
-      - echo Build completed on `date`
-      - echo Creating imagedefinitions.json...
-      - |
-        echo '[
-          {
-            "name": "container-test-app",
-            "imageUri": "'${ECR_REPOSITORY}':latest"
-          }
-        ]' > imagedefinitions.json
-      - echo imagedefinitions.json created.
