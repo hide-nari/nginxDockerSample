@@ -22,7 +22,7 @@ phases:
       - |
         echo '[
           {
-            "name": "nginx-test",
+            "name": "test-one",
             "imageUri": "'${ECR_REPO}':latest"
           }
         ]' > imagedefinitions.json
